@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-lime: #c9fa4b;
+  --color-brand-lime-soft: #ecffc4;
+  --color-brand-lime-deep: #a9e227;
+  --color-brand-navy: #0b1f38;
+  --color-brand-navy-soft: #16324f;
+  --color-brand-navy-line: #24425f;
+  --color-brand-flame: #f43a1f;
+  --color-brand-flame-soft: #ff6a4d;
+  --color-brand-cream: #f7f8f1;
+  --color-brand-ink: #071322;
+  --color-brand-slate: #51637a;
+
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-ink);
+}
+
+::selection {
+  background: var(--color-brand-lime);
+  color: var(--color-brand-navy);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 31, 56, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.line-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 56, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 56, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 250, 75, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 250, 75, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 250, 75, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(201, 250, 75, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 250, 75, 0);
+  }
+}
+
+.live-dot {
+  animation: pulse-dot 2.4s infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.45s ease-out both;
+}
+
+.card-hover {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -28px rgba(11, 31, 56, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-number-spin::-webkit-outer-spin-button,
+.hide-number-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2c4a68 #0b1f38;
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #2c4a68;
+  border-radius: 999px;
+}
+
+.chat-prose {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.chat-prose strong {
+  font-weight: 700;
+  color: var(--color-brand-navy);
+}
+
+.tile-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tile-lift:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 24px -18px rgba(11, 31, 56, 0.8);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid var(--color-brand-navy);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
