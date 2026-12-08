@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountUp, Reveal, Stagger, StaggerItem } from "@/components/motion";
 import type { Agent, Pipeline } from "@/db/schema";
 import type { TechTile } from "@/lib/tech-stack";
 import { aiTiles, posterTiles } from "@/lib/tech-stack";
@@ -37,77 +38,94 @@ export function Hero({ stats, agents, pipelines }: HeroProps) {
       <div className="absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-white/40 blur-3xl" />
       <div className="absolute -right-10 top-0 h-64 w-64 rounded-full bg-brand-lime-deep/50 blur-3xl" />
 
-      <div className="container-x relative grid gap-10 py-12 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:py-16">
-        <div className="rise-in">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-lime">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-lime live-dot" />
-            IT solutions &amp; training center · Online + classroom
-          </div>
+      <div className="container-x relative grid gap-8 py-10 sm:gap-10 sm:py-12 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:py-16">
+        <Stagger className="min-w-0" step={0.07}>
+          <StaggerItem>
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-lime">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-lime live-dot" />
+              IT solutions &amp; training center · Online + classroom
+            </div>
+          </StaggerItem>
 
-          <h1 className="font-display mt-5 text-[2.65rem] font-black leading-[0.92] tracking-tight text-brand-navy sm:text-[3.6rem] lg:text-[4.1rem]">
-            Are you trying
-            <br />
-            for an{" "}
-            <span className="relative inline-block">
-              IT job
-              <span className="absolute inset-x-0 bottom-1 -z-0 h-3 -rotate-1 bg-brand-flame/80 sm:h-4" />
-              <span className="relative z-10">?</span>
-            </span>
-          </h1>
-
-          <p className="font-display mt-5 max-w-xl text-[1.35rem] font-extrabold leading-tight text-brand-navy sm:text-[1.7rem]">
-            100% assured placement through <span className="text-brand-flame">AI-era IT software trainings.</span>
-          </p>
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-brand-navy/75">
-            {stats.courses} live programs across AI agents, full-stack, cloud, QA and SAP — taught by working
-            engineers, backed by an AI copilot, headless browser agents and a real CI/CD pipeline.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              href="/courses"
-              className="rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-white shadow-[0_18px_30px_-18px_rgba(11,31,56,0.9)] transition hover:bg-brand-navy-soft"
-            >
-              Explore programs &amp; enroll
-            </Link>
-            <Link
-              href="/copilot"
-              className="flex items-center gap-2 rounded-full border-2 border-brand-navy/20 bg-white/70 px-5 py-3 text-sm font-bold text-brand-navy transition hover:border-brand-navy"
-            >
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-brand-navy text-[10px] font-black text-brand-lime">
-                AI
+          <StaggerItem>
+            <h1 className="font-display mt-4 text-[2.4rem] font-black leading-[0.94] tracking-tight text-brand-navy sm:mt-5 sm:text-[3.6rem] lg:text-[4.1rem]">
+              Are you trying
+              <br />
+              for an{" "}
+              <span className="relative inline-block">
+                IT job
+                <span className="absolute inset-x-0 bottom-1 -z-0 h-3 -rotate-1 bg-brand-flame/80 sm:h-4" />
+                <span className="relative z-10">?</span>
               </span>
-              Ask the copilot
-            </Link>
-          </div>
+            </h1>
+          </StaggerItem>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-brand-navy/70">
-            <a href="tel:+918884162999" className="flex items-center gap-1.5 hover:text-brand-flame">
-              <span className="text-brand-flame">☎</span> 888 4162 999
-            </a>
-            <a href="tel:+918500647979" className="flex items-center gap-1.5 hover:text-brand-flame">
-              <span className="text-brand-flame">☎</span> 8500 64 7979
-            </a>
-            <span className="hidden h-3 w-px bg-brand-navy/20 sm:block" />
-            <span>Hyderabad · Online worldwide</span>
-          </div>
+          <StaggerItem>
+            <p className="font-display mt-4 max-w-xl text-[1.2rem] font-extrabold leading-tight text-brand-navy sm:mt-5 sm:text-[1.7rem]">
+              100% assured placement through <span className="text-brand-flame">AI-era IT software trainings.</span>
+            </p>
+            <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-brand-navy/75 sm:text-sm">
+              {stats.courses} live programs across AI agents, full-stack, cloud, QA and SAP — taught by working
+              engineers, backed by an AI copilot, headless browser agents and a real CI/CD pipeline.
+            </p>
+          </StaggerItem>
 
-          <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[
-              { value: `${(stats.learners / 1000).toFixed(1)}k+`, label: "Learners trained" },
-              { value: `${stats.placementRate}%`, label: "Placement support" },
-              { value: `${stats.agentRuns}+`, label: "Agent runs" },
-              { value: `${stats.pipelineSuccessRate}%`, label: "Builds green" },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-brand-navy/10 bg-white/60 px-3 py-2 backdrop-blur-sm">
-                <p className="font-display text-lg font-extrabold text-brand-navy">{item.value}</p>
-                <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-brand-navy/55">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+          <StaggerItem>
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <Link
+                href="/courses"
+                className="rounded-full bg-brand-navy px-6 py-3.5 text-center text-sm font-bold text-white shadow-[0_18px_30px_-18px_rgba(11,31,56,0.9)] transition hover:bg-brand-navy-soft"
+              >
+                Explore programs &amp; enroll
+              </Link>
+              <Link
+                href="/copilot"
+                className="flex items-center justify-center gap-2 rounded-full border-2 border-brand-navy/20 bg-white/70 px-5 py-3 text-sm font-bold text-brand-navy transition hover:border-brand-navy"
+              >
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-brand-navy text-[10px] font-black text-brand-lime">
+                  AI
+                </span>
+                Ask the copilot
+              </Link>
+            </div>
+          </StaggerItem>
 
-        <div className="relative rise-in">
+          <StaggerItem>
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-semibold text-brand-navy/70 sm:mt-6 sm:gap-x-5">
+              <a href="tel:+918884162999" className="flex items-center gap-1.5 hover:text-brand-flame">
+                <span className="text-brand-flame">☎</span> 888 4162 999
+              </a>
+              <a href="tel:+918500647979" className="flex items-center gap-1.5 hover:text-brand-flame">
+                <span className="text-brand-flame">☎</span> 8500 64 7979
+              </a>
+              <span className="hidden h-3 w-px bg-brand-navy/20 sm:block" />
+              <span>Hyderabad · Online worldwide</span>
+            </div>
+          </StaggerItem>
+
+          <StaggerItem>
+            <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-7 sm:grid-cols-4">
+              {[
+                { value: stats.learners / 1000, decimals: 1, suffix: "k+", label: "Learners trained" },
+                { value: stats.placementRate, suffix: "%", label: "Placement support" },
+                { value: stats.agentRuns, suffix: "+", label: "Agent runs" },
+                { value: stats.pipelineSuccessRate, suffix: "%", label: "Builds green" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-brand-navy/10 bg-white/60 px-3 py-2 backdrop-blur-sm transition hover:border-brand-navy/25 hover:bg-white/80"
+                >
+                  <p className="font-display text-lg font-extrabold text-brand-navy">
+                    <CountUp to={item.value} decimals={item.decimals ?? 0} suffix={item.suffix ?? ""} />
+                  </p>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-brand-navy/55">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </StaggerItem>
+        </Stagger>
+
+        <Reveal className="relative min-w-0" y={26} amount={0.05}>
           <div className="absolute -right-3 -top-3 z-10 rotate-3 rounded-xl bg-brand-flame px-3 py-2 text-[10px] font-black uppercase tracking-wider text-white shadow-lg">
             24×7 AI study desk
           </div>
@@ -186,7 +204,7 @@ export function Hero({ stats, agents, pipelines }: HeroProps) {
             </div>
             <p className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-brand-slate">Match with your profile · 86%</p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -224,16 +242,20 @@ export function SkillsBand() {
         </div>
 
         <div className="mt-7 space-y-6">
-          <SkillGroup
-            title="AI & agentic engineering — added 2026"
-            tiles={aiTiles}
-            note="LLM SDK · RAG · browser agents"
-          />
-          <SkillGroup
-            title="Core training catalog"
-            tiles={posterTiles}
-            note="33 stacks · 24 programs · one placement cell"
-          />
+          <Reveal delay={0.05}>
+            <SkillGroup
+              title="AI & agentic engineering — added 2026"
+              tiles={aiTiles}
+              note="LLM SDK · RAG · browser agents"
+            />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <SkillGroup
+              title="Core training catalog"
+              tiles={posterTiles}
+              note="33 stacks · 24 programs · one placement cell"
+            />
+          </Reveal>
         </div>
 
         <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-white/25 pt-5 sm:flex-row">
@@ -295,9 +317,9 @@ export function CampusStrip() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <Stagger className="mt-6 grid gap-3 sm:grid-cols-3" step={0.09}>
           {campusPhotos.map((photo) => (
-            <figure key={photo.src} className="group relative overflow-hidden rounded-2xl border border-brand-navy/10 bg-brand-navy">
+            <StaggerItem key={photo.src} className="group relative overflow-hidden rounded-2xl border border-brand-navy/10 bg-brand-navy">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photo.src}
@@ -312,9 +334,9 @@ export function CampusStrip() {
                 </span>
                 <p className="mt-2 text-[12.5px] font-bold leading-snug text-white">{photo.caption}</p>
               </figcaption>
-            </figure>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
@@ -350,8 +372,8 @@ export function PlatformSection({
           action={<ArrowLink href="/agents" theme="light">Open the agent console</ArrowLink>}
         />
 
-        <div className="mt-9 grid gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+        <Stagger className="mt-9 grid gap-4 lg:grid-cols-3" step={0.1}>
+          <StaggerItem className="rounded-2xl border border-white/12 bg-white/[0.04] p-5 transition-colors hover:border-brand-lime/30">
             <div className="flex items-center justify-between">
               <Tag tone="lime">Browser agents</Tag>
               <span className="font-mono text-[10px] text-white/40">headless chrome</span>
@@ -372,9 +394,9 @@ export function PlatformSection({
             <Link href="/agents" className="mt-4 inline-flex text-[11px] font-bold text-brand-lime underline decoration-brand-lime/40 underline-offset-4">
               Launch a live browser run →
             </Link>
-          </div>
+          </StaggerItem>
 
-          <div className="rounded-2xl border border-brand-lime/25 bg-gradient-to-b from-brand-lime/[0.14] to-transparent p-5">
+          <StaggerItem className="rounded-2xl border border-brand-lime/25 bg-gradient-to-b from-brand-lime/[0.14] to-transparent p-5">
             <div className="flex items-center justify-between">
               <Tag tone="lime">LLM SDK</Tag>
               <span className="font-mono text-[10px] text-white/40">{engineLabel}</span>
@@ -392,9 +414,9 @@ export function PlatformSection({
             <Link href="/copilot" className="mt-4 inline-flex text-[11px] font-bold text-brand-lime underline decoration-brand-lime/40 underline-offset-4">
               Chat with the copilot →
             </Link>
-          </div>
+          </StaggerItem>
 
-          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+          <StaggerItem className="rounded-2xl border border-white/12 bg-white/[0.04] p-5 transition-colors hover:border-brand-lime/30">
             <div className="flex items-center justify-between">
               <Tag tone="lime">CI/CD</Tag>
               <span className="font-mono text-[10px] text-white/40">github actions</span>
@@ -421,8 +443,8 @@ export function PlatformSection({
             <Link href="/pipeline" className="mt-4 inline-flex text-[11px] font-bold text-brand-lime underline decoration-brand-lime/40 underline-offset-4">
               Inspect the release pipeline →
             </Link>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatBlock dark value={`${stats.agentRuns}`} label="Agent tasks logged" detail="browser + LLM runs" />
@@ -446,8 +468,8 @@ export function PlacementSection() {
   return (
     <section className="relative overflow-hidden bg-brand-cream py-16">
       <div className="line-grid absolute inset-0 opacity-60" />
-      <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-        <div>
+      <div className="container-x relative grid gap-8 sm:gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+        <Reveal>
           <p className="eyebrow text-brand-flame">Placement, not just classes</p>
           <h2 className="font-display mt-2 text-3xl font-extrabold leading-[1.05] text-brand-navy sm:text-4xl">
             Are you trying for an IT job?
@@ -488,9 +510,10 @@ export function PlacementSection() {
               See programs
             </Link>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="rounded-3xl border border-brand-navy/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(11,31,56,0.5)] sm:p-7">
+        <Reveal delay={0.15} y={28}>
+          <div className="rounded-3xl border border-brand-navy/10 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(11,31,56,0.5)] sm:p-7">
           <div className="flex items-center justify-between">
             <p className="font-display text-sm font-extrabold uppercase tracking-wider text-brand-navy">The placement sprint</p>
             <Tag tone="navy">4 stages</Tag>
@@ -521,7 +544,8 @@ export function PlacementSection() {
               ))}
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

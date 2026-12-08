@@ -5,6 +5,8 @@ import { PartnerMark, ProgramCard } from "@/components/explore/ui";
 import { getEngineInfo } from "@/lib/assistant";
 import { ArrowLink, CourseCard, SectionHeading, Tag } from "@/components/ui";
 import { CampusStrip, FinalCta, Hero, PlacementSection, PlatformSection, SkillsBand } from "@/components/landing-sections";
+import { PhaseRoadmap } from "@/components/phase-roadmap";
+import { Reveal, ScrollProgress, Stagger, StaggerItem } from "@/components/motion";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +44,7 @@ export default async function HomePage() {
 
   return (
     <main>
+      <ScrollProgress />
       <Hero
         stats={{
           learners: stats.learners,
@@ -72,12 +75,12 @@ export default async function HomePage() {
             action={<ArrowLink href="/courses">View all {stats.courses} programs</ArrowLink>}
           />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-8 grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" step={0.07}>
             {tracks.map((track, index) => (
+              <StaggerItem key={track.slug}>
               <Link
-                key={track.slug}
                 href={`/courses?track=${track.slug}`}
-                className="card-hover group relative overflow-hidden rounded-2xl border border-brand-navy/10 bg-white p-5"
+                className="card-hover group relative block h-full overflow-hidden rounded-2xl border border-brand-navy/10 bg-white p-4 sm:p-5"
               >
                 <div className="flex items-start justify-between">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-navy font-mono text-sm font-bold text-brand-lime">
@@ -99,8 +102,9 @@ export default async function HomePage() {
                   <span className="font-display text-xs font-black text-brand-navy/20">0{index + 1}</span>
                 </div>
               </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -112,15 +116,16 @@ export default async function HomePage() {
             description="Live instructor-led batches in Hyderabad and online. Fees cover labs, mentor reviews, the AI copilot and placement support."
             action={<ArrowLink href="/courses">Compare every program</ArrowLink>}
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-8 grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" step={0.06}>
             {featured.map((course) => (
-              <CourseCard
-                key={course.slug}
-                course={course}
-                trackName={tracks.find((track) => track.slug === course.trackSlug)?.name}
-              />
+              <StaggerItem key={course.slug} className="h-full">
+                <CourseCard
+                  course={course}
+                  trackName={tracks.find((track) => track.slug === course.trackSlug)?.name}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-navy/10 bg-brand-cream px-5 py-4">
             <div className="flex flex-wrap items-center gap-2">
               <Tag tone="navy">Corporate training</Tag>
@@ -172,7 +177,7 @@ export default async function HomePage() {
                 ))}
               </div>
             </div>
-            <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-2">
+            <Reveal delay={0.1} className="grid shrink-0 grid-cols-2 gap-2">
               {[
                 { value: `${exploreStats.listings}`, label: "Programs" },
                 { value: `${exploreStats.partners}`, label: "Partners" },
@@ -184,19 +189,20 @@ export default async function HomePage() {
                   <p className="text-[9px] font-bold uppercase tracking-wider text-brand-slate">{item.label}</p>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" step={0.06}>
             {explore.map((listing) => (
-              <ProgramCard
-                key={listing.slug}
-                listing={listing}
-                partner={explorePartners.get(listing.partnerSlug)}
-                category={exploreCategories.get(listing.categorySlug)}
-              />
+              <StaggerItem key={listing.slug} className="h-full">
+                <ProgramCard
+                  listing={listing}
+                  partner={explorePartners.get(listing.partnerSlug)}
+                  category={exploreCategories.get(listing.categorySlug)}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -213,6 +219,7 @@ export default async function HomePage() {
       />
 
       <PlacementSection />
+      <PhaseRoadmap />
       <FinalCta />
     </main>
   );
