@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
 
 const nav = [
+  { href: "/#roadmap", label: "Roadmap" },
   { href: "/explore", label: "Explore" },
   { href: "/courses", label: "Programs" },
   { href: "/agents", label: "AI Agents" },
@@ -106,17 +108,31 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {open && (
-          <div className="border-t border-brand-navy/10 bg-brand-cream lg:hidden">
+        <AnimatePresence initial={false}>
+          {open && (
+          <motion.div
+            key="mobile-nav"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
+            className="overflow-hidden border-t border-brand-navy/10 bg-brand-cream lg:hidden"
+          >
             <div className="container-x grid gap-1 py-3">
-              {nav.map((item) => (
-                <Link
+              {nav.map((item, index) => (
+                <motion.div
                   key={item.href}
-                  href={item.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-navy hover:bg-brand-navy/[0.06]"
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.25, delay: 0.04 * index }}
                 >
-                  {item.label}
-                </Link>
+                  <Link
+                    href={item.href}
+                    className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-navy hover:bg-brand-navy/[0.06]"
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
               ))}
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-brand-navy/10 pt-3 text-xs font-semibold text-brand-navy">
                 <a href="tel:+918884162999" className="rounded-lg bg-white px-3 py-2 text-center">
@@ -127,8 +143,9 @@ export function SiteHeader() {
                 </a>
               </div>
             </div>
-          </div>
-        )}
+          </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

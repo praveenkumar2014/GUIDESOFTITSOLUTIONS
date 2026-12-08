@@ -13,7 +13,7 @@ import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 
 const port = Number(process.env.PGLITE_PORT ?? 5432);
 const host = process.env.PGLITE_HOST ?? "127.0.0.1";
-const dataDir = process.env.PGLITE_DATA_DIR ?? ".pglite";
+const dataDir = process.env.PGLITE_DATA_DIR ?? "pglite-data";
 const maxConnections = Number(process.env.PGLITE_MAX_CONNECTIONS ?? 20);
 
 const db = await PGlite.create(dataDir);

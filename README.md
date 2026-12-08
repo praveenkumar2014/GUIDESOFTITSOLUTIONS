@@ -37,6 +37,26 @@ seed is idempotent, so pages are never empty on a fresh database.
 | `npm run db:push` | Push the Drizzle schema to Postgres |
 | `npm run db:studio` | Open Drizzle Studio |
 
+## Motion & responsive system
+
+The landing page uses a small Framer Motion kit (`src/components/motion.tsx`):
+
+- `Reveal` / `Stagger` / `StaggerItem` — scroll-triggered entrance animations, fired once per section.
+- `CountUp` — animated statistics that count up when scrolled into view.
+- `ScrollProgress` — sticky scroll-progress bar on the home page.
+
+Every primitive short-circuits when the visitor prefers reduced motion, and
+`globals.css` disables the CSS marquee/float/pulse animations under the same
+media query. Layout is mobile-first: fluid `clamp()` headline sizes, 2-column
+stat grids from 320px, a snapping card row utility (`.snap-row`) and the
+mobile nav animates open/closed with `AnimatePresence`.
+
+### Roadmap phases
+
+`src/components/phase-roadmap.tsx` holds the public roadmap (phases 01–06) with
+per-phase status, deliverables and exit metrics. Update the `phases` array to
+move a phase forward — the home page section and stats read from it.
+
 ## Environment variables
 
 - `DATABASE_URL` (required) — Postgres connection string.
